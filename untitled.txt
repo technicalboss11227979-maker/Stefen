@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Demo Earning Website</title>
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  background:#000;
+  color:#00ff66;
+}
+.app{
+  max-width:400px;
+  margin:auto;
+  min-height:100vh;
+  padding-bottom:70px;
+}
+header{
+  text-align:center;
+  padding:15px;
+  box-shadow:0 0 10px #00ff66;
+}
+.warning{
+  color:red;
+  font-size:12px;
+}
+.hidden{display:none;}
+.card{
+  background:#050505;
+  margin:10px;
+  padding:15px;
+  border-radius:10px;
+  box-shadow:0 0 10px #00ff66;
+}
+button{
+  width:100%;
+  padding:10px;
+  margin-top:10px;
+  background:#00ff66;
+  border:none;
+  border-radius:5px;
+  font-weight:bold;
+}
+button:disabled{
+  background:#555;
+  color:#999;
+}
+.nav{
+  position:fixed;
+  bottom:0;
+  width:100%;
+  max-width:400px;
+  display:flex;
+  background:#050505;
+  box-shadow:0 -2px 10px #00ff66;
+}
+.nav button{
+  flex:1;
+  border-radius:0;
+}
+input{
+  width:100%;
+  padding:10px;
+  margin-top:10px;
+  border-radius:5px;
+  border:none;
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<header>
+  <h2>💰 Demo Earning App</h2>
+  <div class="warning">Demo Only – No Real Money</div>
+</header>
+
+<!-- LOGIN -->
+<div id="login" class="card">
+  <h3>Create / Login Account</h3>
+  <input id="name" placeholder="Your Name">
+  <input id="pass" type="password" placeholder="Password">
+  <button onclick="login()">Login</button>
+</div>
+
+<!-- HOME -->
+<div id="home" class="hidden">
+  <div class="card">
+    <h3>Balance</h3>
+    <h2><span id="balance">0</span> PKR</h2>
+  </div>
+
+  <div class="card">
+    <h3>Plans (Demo)</h3>
+    <p>28,000 PKR Plan (Demo)</p>
+    <button disabled>Buy Plan</button>
+  </div>
+</div>
+
+<!-- EARNING -->
+<div id="earning" class="hidden">
+  <div class="card">
+    <h3>Watch Videos</h3>
+    <p>Daily Limit: <span id="videosLeft">3</span>/3</p>
+    <button onclick="watchVideo()" id="watchBtn">▶ Watch 10 sec Demo Video</button>
+  </div>
+</div>
+
+<!-- ME -->
+<div id="me" class="hidden">
+  <div class="card">
+    <h3>User Profile</h3>
+    <p>Name: <b id="username"></b></p>
+    <p>ID: DEMO123</p>
+  </div>
+
+  <div class="card">
+    <h3>Recharge (Demo)</h3>
+    <input placeholder="Amount">
+    <button disabled>Recharge</button>
+  </div>
+
+  <div class="card">
+    <h3>Withdraw (Demo)</h3>
+    <input placeholder="Account Number">
+    <button disabled>Submit</button>
+    <p style="font-size:12px">Amount will arrive in 2–3 days (Demo)</p>
+  </div>
+
+  <div class="card">
+    <h3>Customer Service</h3>
+    <button onclick="alert('Demo Support')">Chat</button>
+  </div>
+</div>
+
+<!-- NAV -->
+<div class="nav hidden" id="nav">
+  <button onclick="showTab('home')">Home</button>
+  <button onclick="showTab('earning')">Earning</button>
+  <button onclick="showTab('me')">Me</button>
+</div>
+
+</div>
+
+<script>
+let balance = 0;
+let videos = 3;
+
+function login(){
+  let name = document.getElementById("name").value;
+  if(!name) return alert("Enter name");
+  document.getElementById("login").classList.add("hidden");
+  document.getElementById("home").classList.remove("hidden");
+  document.getElementById("nav").classList.remove("hidden");
+  document.getElementById("username").innerText = name;
+}
+
+function showTab(tab){
+  ["home","earning","me"].forEach(t=>{
+    document.getElementById(t).classList.add("hidden");
+  });
+  document.getElementById(tab).classList.remove("hidden");
+}
+
+function watchVideo(){
+  if(videos<=0){
+    alert("Daily limit completed");
+    return;
+  }
+  alert("Watching demo video...");
+  videos--;
+  balance += 100; // demo earning
+  document.getElementById("balance").innerText = balance;
+  document.getElementById("videosLeft").innerText = videos;
+}
+</script>
+
+</body>
+</html>
